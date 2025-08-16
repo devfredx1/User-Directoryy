@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern User Directory</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gradient-to-br from-indigo-50 to-purple-50 min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-7xl">
+        <!-- Header -->
+        <header class="flex flex-col md:flex-row justify-between items-center mb-12 gap-6">
+            <div>
+                <h1 class="text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600">
+                    <i class="fas fa-users mr-3"></i>User Directory
+                </h1>
+                <p class="text-gray-600 mt-2">Browse our community of professionals</p>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <button id="theme-toggle" class="theme-toggle p-3 rounded-full shadow-lg">
+                    <i class="fas fa-moon text-gray-700"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Search and Filter Section -->
+        <div class="search-box rounded-2xl p-6 mb-10 shadow-xl">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="relative glowing-border rounded-xl">
+                    <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-indigo-500">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <input type="text" id="search" placeholder="Search by name or username..." 
+                        class="w-full p-4 pl-10 rounded-xl border-0 bg-transparent focus:ring-0">
+                </div>
+                
+                <div class="relative glowing-border rounded-xl">
+                    <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-indigo-500">
+                        <i class="fas fa-city"></i>
+                    </div>
+                    <select id="city-filter" class="filter-select w-full p-4 pl-10 rounded-xl border-0 bg-transparent focus:ring-0">
+                        <option value="">All Cities</option>
+                    </select>
+                </div>
+                
+                <div class="relative glowing-border rounded-xl">
+                    <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-indigo-500">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <select id="company-filter" class="filter-select w-full p-4 pl-10 rounded-xl border-0 bg-transparent focus:ring-0">
+                        <option value="">All Companies</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading and Error States -->
+        <div id="loading" class="text-center py-12">
+            <div class="flex justify-center mb-4">
+                <div class="w-16 h-16 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin"></div>
+            </div>
+            <p class="text-xl text-indigo-600">Loading user data...</p>
+        </div>
+        
+        <div id="error" class="error-message hidden">
+            <p class="font-bold"><i class="fas fa-exclamation-triangle mr-2"></i>Error Loading Data</p>
+            <p id="error-message">Failed to load user data. Please try again later.</p>
+        </div>
+        
+        <div id="no-results" class="no-results hidden">
+            <div class="mb-6 text-6xl text-indigo-400">
+                <i class="fas fa-user-slash"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-2">No Users Found</h3>
+            <p>Try adjusting your search or filters</p>
+        </div>
+
+        <!-- User Cards Container -->
+        <div id="user-container" class="user-grid"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
